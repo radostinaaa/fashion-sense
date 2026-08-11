@@ -1,0 +1,118 @@
+{
+  "environment": {
+    "python": "3.14.2",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch": "2.13.0+cu130",
+    "numpy": "2.4.2",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060",
+    "cuda": "13.0"
+  },
+  "shapes": {
+    "train_images": [
+      60000,
+      28,
+      28
+    ],
+    "test_images": [
+      10000,
+      28,
+      28
+    ]
+  },
+  "fingerprints": {
+    "train_images": "2e487a6c89124f78",
+    "train_labels": "e3245b63f7c40d1c",
+    "test_images": "c867c93ff9536059",
+    "test_labels": "d51d859896c55775"
+  },
+  "split_sizes": {
+    "train": 54000,
+    "validation": 6000,
+    "test": 10000
+  },
+  "class_distribution": {
+    "train": [
+      6000,
+      6000,
+      6000,
+      6000,
+      6000,
+      6000,
+      6000,
+      6000,
+      6000,
+      6000
+    ],
+    "test": [
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000
+    ]
+  },
+  "coarse_distribution": {
+    "train": [
+      24000,
+      6000,
+      6000,
+      18000,
+      6000
+    ],
+    "test": [
+      4000,
+      1000,
+      1000,
+      3000,
+      1000
+    ]
+  },
+  "balance": {
+    "train": {
+      "n_classes": 10,
+      "min_count": 6000.0,
+      "max_count": 6000.0,
+      "balance_ratio": 1.0
+    },
+    "test": {
+      "n_classes": 10,
+      "min_count": 1000.0,
+      "max_count": 1000.0,
+      "balance_ratio": 1.0
+    }
+  },
+  "intensity": {
+    "train": {
+      "mean": 0.2860405969887955,
+      "std": 0.35302424451492254,
+      "fraction_zero_pixels": 0.5020514030612245,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "test": {
+      "mean": 0.2868492807122849,
+      "std": 0.35244415324744,
+      "fraction_zero_pixels": 0.4998957908163265,
+      "min": 0.0,
+      "max": 1.0
+    }
+  },
+  "normalisation": {
+    "mean": 0.2858857214450836,
+    "std": 0.3529602885246277,
+    "fitted_on": "training split only"
+  },
+  "duplicates": {
+    "train_groups": 0,
+    "train_extra_images": 0,
+    "test_groups": 0,
+    "test_extra_images": 0,
+    "train_test_leakage": 0
+  }
+}

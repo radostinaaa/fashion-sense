@@ -1,0 +1,23 @@
+# Data is downloaded by scripts/01_prepare_data.py, never committed.
+data/
+
+# Model weights are large binary blobs; results and figures are committed instead.
+artifacts/checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+venv/
+.venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Cached embeddings are large and regenerable from the checkpoints.
+artifacts/embeddings/

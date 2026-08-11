@@ -1,0 +1,286 @@
+{
+  "epochs": 25,
+  "note": "All rows share a 25-epoch budget, shorter than the headline model, so only the differences between rows are meaningful.",
+  "results": {
+    "full recipe": {
+      "train_config": {
+        "epochs": 25,
+        "batch_size": 256,
+        "learning_rate": 0.003,
+        "weight_decay": 0.0005,
+        "label_smoothing": 0.05,
+        "use_augmentation": true,
+        "coarse_loss_weight": 0.3,
+        "warmup_epochs": 2,
+        "grad_clip": 5.0,
+        "seed": 42
+      },
+      "augment_config": {
+        "random_crop_padding": 4,
+        "horizontal_flip_probability": 0.5,
+        "max_rotation_degrees": 10.0,
+        "cutout_size": 8,
+        "cutout_probability": 0.5,
+        "flip_excluded_classes": []
+      },
+      "best_validation_macro_f1": 0.9403108191798684,
+      "test": {
+        "accuracy": 0.9385,
+        "macro_f1": 0.9387469611889128,
+        "top3_accuracy": 0.9962,
+        "coarse_accuracy": 0.9869,
+        "cross_department_error_rate": 0.0131,
+        "cost_per_1000": 113.9,
+        "ece": 0.034550850871138405,
+        "automation_coverage_at_99": 0.8148
+      },
+      "question": "reference configuration",
+      "delta_accuracy": 0.0
+    },
+    "no augmentation": {
+      "train_config": {
+        "epochs": 25,
+        "batch_size": 256,
+        "learning_rate": 0.003,
+        "weight_decay": 0.0005,
+        "label_smoothing": 0.05,
+        "use_augmentation": false,
+        "coarse_loss_weight": 0.3,
+        "warmup_epochs": 2,
+        "grad_clip": 5.0,
+        "seed": 42
+      },
+      "augment_config": {
+        "random_crop_padding": 4,
+        "horizontal_flip_probability": 0.5,
+        "max_rotation_degrees": 10.0,
+        "cutout_size": 8,
+        "cutout_probability": 0.5,
+        "flip_excluded_classes": []
+      },
+      "best_validation_macro_f1": 0.9379254663814894,
+      "test": {
+        "accuracy": 0.9369,
+        "macro_f1": 0.936723596367646,
+        "top3_accuracy": 0.9906,
+        "coarse_accuracy": 0.9848,
+        "cross_department_error_rate": 0.0152,
+        "cost_per_1000": 123.89999999999999,
+        "ece": 0.029733659674104608,
+        "automation_coverage_at_99": 0.0002
+      },
+      "question": "how much does the whole augmentation pipeline contribute?",
+      "delta_accuracy": -0.0016000000000000458
+    },
+    "no label smoothing": {
+      "train_config": {
+        "epochs": 25,
+        "batch_size": 256,
+        "learning_rate": 0.003,
+        "weight_decay": 0.0005,
+        "label_smoothing": 0.0,
+        "use_augmentation": true,
+        "coarse_loss_weight": 0.3,
+        "warmup_epochs": 2,
+        "grad_clip": 5.0,
+        "seed": 42
+      },
+      "augment_config": {
+        "random_crop_padding": 4,
+        "horizontal_flip_probability": 0.5,
+        "max_rotation_degrees": 10.0,
+        "cutout_size": 8,
+        "cutout_probability": 0.5,
+        "flip_excluded_classes": []
+      },
+      "best_validation_macro_f1": 0.9398204655496587,
+      "test": {
+        "accuracy": 0.9382,
+        "macro_f1": 0.9383315277398632,
+        "top3_accuracy": 0.9965,
+        "coarse_accuracy": 0.9853,
+        "cross_department_error_rate": 0.0147,
+        "cost_per_1000": 120.6,
+        "ece": 0.015039223968583336,
+        "automation_coverage_at_99": 0.8143
+      },
+      "question": "does softening the targets help beyond regularising confidence?",
+      "delta_accuracy": -0.00029999999999996696
+    },
+    "no multi-task head": {
+      "train_config": {
+        "epochs": 25,
+        "batch_size": 256,
+        "learning_rate": 0.003,
+        "weight_decay": 0.0005,
+        "label_smoothing": 0.05,
+        "use_augmentation": true,
+        "coarse_loss_weight": 0.0,
+        "warmup_epochs": 2,
+        "grad_clip": 5.0,
+        "seed": 42
+      },
+      "augment_config": {
+        "random_crop_padding": 4,
+        "horizontal_flip_probability": 0.5,
+        "max_rotation_degrees": 10.0,
+        "cutout_size": 8,
+        "cutout_probability": 0.5,
+        "flip_excluded_classes": []
+      },
+      "best_validation_macro_f1": 0.943504330399065,
+      "test": {
+        "accuracy": 0.9403,
+        "macro_f1": 0.9402738083938024,
+        "top3_accuracy": 0.996,
+        "coarse_accuracy": 0.9865,
+        "cross_department_error_rate": 0.0135,
+        "cost_per_1000": 113.69999999999999,
+        "ece": 0.03308215937926634,
+        "automation_coverage_at_99": 0.8047
+      },
+      "question": "does supervising the department taxonomy help the fine task?",
+      "delta_accuracy": 0.0018000000000000238
+    },
+    "no LR schedule": {
+      "train_config": {
+        "epochs": 25,
+        "batch_size": 256,
+        "learning_rate": 0.003,
+        "weight_decay": 0.0005,
+        "label_smoothing": 0.05,
+        "use_augmentation": true,
+        "coarse_loss_weight": 0.3,
+        "warmup_epochs": 0,
+        "grad_clip": 5.0,
+        "seed": 42
+      },
+      "augment_config": {
+        "random_crop_padding": 4,
+        "horizontal_flip_probability": 0.5,
+        "max_rotation_degrees": 10.0,
+        "cutout_size": 8,
+        "cutout_probability": 0.5,
+        "flip_excluded_classes": []
+      },
+      "best_validation_macro_f1": 0.9403571998639475,
+      "test": {
+        "accuracy": 0.9379,
+        "macro_f1": 0.9379858737378619,
+        "top3_accuracy": 0.9964,
+        "coarse_accuracy": 0.9859,
+        "cross_department_error_rate": 0.0141,
+        "cost_per_1000": 118.5,
+        "ece": 0.033137897726175355,
+        "automation_coverage_at_99": 0.8119
+      },
+      "question": "how much of the gain is the warm-up rather than the model?",
+      "delta_accuracy": -0.0006000000000000449
+    },
+    "no cut-out": {
+      "train_config": {
+        "epochs": 25,
+        "batch_size": 256,
+        "learning_rate": 0.003,
+        "weight_decay": 0.0005,
+        "label_smoothing": 0.05,
+        "use_augmentation": true,
+        "coarse_loss_weight": 0.3,
+        "warmup_epochs": 2,
+        "grad_clip": 5.0,
+        "seed": 42
+      },
+      "augment_config": {
+        "random_crop_padding": 4,
+        "horizontal_flip_probability": 0.5,
+        "max_rotation_degrees": 10.0,
+        "cutout_size": 0,
+        "cutout_probability": 0.0,
+        "flip_excluded_classes": []
+      },
+      "best_validation_macro_f1": 0.9462166756538579,
+      "test": {
+        "accuracy": 0.9394,
+        "macro_f1": 0.9396379344406134,
+        "top3_accuracy": 0.9965,
+        "coarse_accuracy": 0.9862,
+        "cross_department_error_rate": 0.0138,
+        "cost_per_1000": 115.8,
+        "ece": 0.03543936407855444,
+        "automation_coverage_at_99": 0.8294
+      },
+      "question": "is simulated occlusion worth its cost?",
+      "delta_accuracy": 0.0009000000000000119
+    },
+    "no rotation": {
+      "train_config": {
+        "epochs": 25,
+        "batch_size": 256,
+        "learning_rate": 0.003,
+        "weight_decay": 0.0005,
+        "label_smoothing": 0.05,
+        "use_augmentation": true,
+        "coarse_loss_weight": 0.3,
+        "warmup_epochs": 2,
+        "grad_clip": 5.0,
+        "seed": 42
+      },
+      "augment_config": {
+        "random_crop_padding": 4,
+        "horizontal_flip_probability": 0.5,
+        "max_rotation_degrees": 0.0,
+        "cutout_size": 8,
+        "cutout_probability": 0.5,
+        "flip_excluded_classes": []
+      },
+      "best_validation_macro_f1": 0.9495804921984268,
+      "test": {
+        "accuracy": 0.9473,
+        "macro_f1": 0.9472100949452142,
+        "top3_accuracy": 0.996,
+        "coarse_accuracy": 0.9887,
+        "cross_department_error_rate": 0.0113,
+        "cost_per_1000": 97.9,
+        "ece": 0.032839498803931166,
+        "automation_coverage_at_99": 0.8358
+      },
+      "question": "does hanger tilt need to be simulated?",
+      "delta_accuracy": 0.00880000000000003
+    },
+    "no crop or flip": {
+      "train_config": {
+        "epochs": 25,
+        "batch_size": 256,
+        "learning_rate": 0.003,
+        "weight_decay": 0.0005,
+        "label_smoothing": 0.05,
+        "use_augmentation": true,
+        "coarse_loss_weight": 0.3,
+        "warmup_epochs": 2,
+        "grad_clip": 5.0,
+        "seed": 42
+      },
+      "augment_config": {
+        "random_crop_padding": 0,
+        "horizontal_flip_probability": 0.0,
+        "max_rotation_degrees": 10.0,
+        "cutout_size": 8,
+        "cutout_probability": 0.5,
+        "flip_excluded_classes": []
+      },
+      "best_validation_macro_f1": 0.9412064842201957,
+      "test": {
+        "accuracy": 0.9392,
+        "macro_f1": 0.9392488179928866,
+        "top3_accuracy": 0.9953,
+        "coarse_accuracy": 0.9865,
+        "cross_department_error_rate": 0.0135,
+        "cost_per_1000": 114.8,
+        "ece": 0.029017319143298893,
+        "automation_coverage_at_99": 0.7457
+      },
+      "question": "are the cheap geometric operators the ones that matter?",
+      "delta_accuracy": 0.0007000000000000339
+    }
+  }
+}
